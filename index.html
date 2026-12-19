@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영상 속 꿀템 모음 | 꿀템보따리</title>
+<meta name="description" content="꿀템보따리 영상에서 소개한 육아·살림·효도 꿀템을 번호별로 모아 둔 페이지입니다. 가격과 재고는 변동될 수 있습니다.">
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:title" content="영상 속 꿀템 모음 | 꿀템보따리">
+<meta property="og:description" content="영상에서 소개한 꿀템을 번호별로 모아 둔 링크 모음이에요.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root {
+  --bg:#F7F5F0; --card:#FFFFFF; --ink:#1E1E1E; --muted:#6E6A62; --soft:#9A958B;
+  --line:#E8E3D9; --tint:#F0ECE3; --warn-bg:#FBF3E4; --warn-ink:#7A5A1C; --warn-line:#EEDDBB;
+  --radius:18px;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Wanted Sans Variable","Wanted Sans","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px; line-height:1.6; letter-spacing:-0.01em;
+  word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+a { color:inherit; }
+.wrap { max-width:720px; margin:0 auto; padding:0 18px 44px; }
+
+/* header */
+header { padding:26px 0 6px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand img { width:46px; height:46px; border-radius:50%; object-fit:cover; border:1px solid var(--line); background:#EDE9E1; }
+.brand h1 { margin:0; font-size:20px; font-weight:800; letter-spacing:-0.03em; line-height:1.2; }
+.brand p { margin:3px 0 0; font-size:12.5px; color:var(--muted); letter-spacing:0; }
+
+.page-title { margin:24px 0 4px; font-size:26px; font-weight:800; letter-spacing:-0.04em; line-height:1.25; }
+.page-sub { margin:0 0 14px; font-size:13.5px; color:var(--muted); }
+
+.disclosure {
+  margin:0 0 14px; padding:11px 14px; border-radius:12px; background:var(--tint);
+  font-size:11.8px; line-height:1.55; color:#5C584F;
+}
+.disclosure.top { margin-top:6px; }
+
+/* search + filter */
+.controls { position:sticky; top:0; z-index:5; background:linear-gradient(var(--bg) 82%, rgba(247,245,240,0)); padding:6px 0 12px; }
+.search { position:relative; }
+.search svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--soft); pointer-events:none; }
+.search input {
+  width:100%; height:48px; padding:0 44px 0 42px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); font:inherit; font-size:15px; outline:none;
+  box-shadow:0 1px 0 rgba(30,30,30,.03);
+}
+.search input::placeholder { color:var(--soft); }
+.search input:focus { border-color:#CFC8BA; box-shadow:0 0 0 3px rgba(30,30,30,.06); }
+.search .clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:32px; height:32px; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:18px; cursor:pointer; display:none; }
+.search input:not(:placeholder-shown) + .clear { display:block; }
+.chips { display:flex; gap:8px; margin-top:10px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+.chips::-webkit-scrollbar { display:none; }
+.chip {
+  flex:0 0 auto; height:36px; padding:0 16px; border-radius:999px; border:1px solid var(--line);
+  background:var(--card); color:#4A463F; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.chip.active { background:var(--ink); border-color:var(--ink); color:#F7F5F0; }
+.count { margin:2px 2px 4px; font-size:12px; color:var(--soft); }
+
+/* cards */
+.list { display:flex; flex-direction:column; gap:14px; }
+.card {
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px;
+  box-shadow:0 1px 2px rgba(30,30,30,.03);
+}
+.card[hidden] { display:none; }
+.card-top { display:flex; gap:14px; align-items:flex-start; }
+.thumb { position:relative; flex:0 0 96px; width:96px; height:120px; border-radius:12px; overflow:hidden; background:#EDE9E1; }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.num {
+  position:absolute; left:7px; top:7px; padding:2px 7px; border-radius:999px;
+  background:rgba(30,30,30,.82); color:#F7F5F0; font-size:11px; font-weight:700; letter-spacing:.02em; line-height:1.5;
+}
+.head { min-width:0; flex:1; }
+.tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px; }
+.tag { font-size:11px; font-weight:600; color:#5C584F; background:var(--tint); padding:2px 8px; border-radius:999px; line-height:1.6; }
+.name { margin:0; font-size:17px; font-weight:800; letter-spacing:-0.03em; line-height:1.35; }
+.opt { margin:2px 0 0; font-size:12.5px; color:var(--muted); }
+.price { margin:7px 0 0; font-size:18px; font-weight:800; letter-spacing:-0.02em; }
+.was { margin-left:4px; font-size:12.5px; font-weight:500; color:var(--soft); text-decoration:line-through; }
+.pdate { margin:1px 0 0; font-size:11.5px; color:var(--soft); }
+
+.core { margin:13px 0 0; font-size:14.5px; line-height:1.62; color:#2C2A26; }
+.spec { margin:7px 0 0; font-size:12.5px; color:var(--muted); }
+.caution {
+  display:flex; gap:8px; align-items:flex-start; margin:11px 0 0; padding:9px 11px;
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; font-size:12.5px; line-height:1.55; color:var(--warn-ink);
+}
+.caution-k { flex:0 0 auto; font-weight:800; font-size:11.5px; padding:1px 6px; border-radius:6px; background:#F2DFB7; color:#6B4B10; margin-top:1px; }
+
+.actions { display:flex; gap:8px; margin-top:13px; }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; height:46px; padding:0 16px;
+  border-radius:12px; font-size:14px; font-weight:700; text-decoration:none; letter-spacing:-0.01em;
+  transition:transform .08s ease, opacity .15s;
+}
+.btn:active { transform:scale(.98); }
+.btn.primary { flex:1.25; background:var(--ink); color:#F7F5F0; }
+.btn.ghost { flex:1; background:transparent; color:var(--ink); border:1px solid #D5CFC3; }
+.linknote { margin:9px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5; }
+
+.empty { display:none; text-align:center; padding:38px 10px 30px; color:var(--muted); font-size:14px; }
+.empty b { display:block; color:var(--ink); font-size:15px; margin-bottom:4px; }
+
+footer { margin-top:26px; }
+.disclosure.bottom { margin-bottom:10px; }
+.foot { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; font-size:12px; color:var(--soft); padding:2px 2px 0; }
+.foot a { text-decoration:none; color:var(--muted); font-weight:600; }
+.foot a:hover { color:var(--ink); }
+
+@media (min-width:560px) {
+  .wrap { padding:0 24px 56px; }
+  .thumb { flex-basis:120px; width:120px; height:150px; }
+  .name { font-size:18px; }
+  .card { padding:18px; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="icon-180.png" alt="꿀템보따리 로고" width="46" height="46">
+      <div>
+        <h1>꿀템보따리</h1>
+        <p>육아 · 살림 · 효도 라이프스타일 큐레이션</p>
+      </div>
+    </div>
+  </header>
+
+  <h2 class="page-title">영상 속 꿀템 모음</h2>
+  <p class="page-sub">쇼츠에서 소개한 번호 그대로, 최신 편이 맨 위에 있어요.</p>
+
+  <p class="disclosure top" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격과 재고는 변동될 수 있습니다.</p>
+
+  <div class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="꿀템 검색 (예: 신발 건조기, 무릎담요)" aria-label="꿀템 검색" autocomplete="off">
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+    <div class="chips" role="group" aria-label="카테고리 필터"><button class="chip active" type="button" data-filter="all" aria-pressed="true">전체</button><button class="chip" type="button" data-filter="winter" aria-pressed="false">겨울·살림</button><button class="chip" type="button" data-filter="baby" aria-pressed="false">육아</button><button class="chip" type="button" data-filter="parent" aria-pressed="false">효도</button></div>
+  </div>
+  <p class="count" id="count" aria-live="polite">전체 7개</p>
+
+  <main class="list" id="list">
+    <article class="card" id="item-7" data-cats="winter" data-key="07 #07 소싱 제로 신발 건조기 dshj-s-1904 애쉬 · 막대형 건조봉 2개(한 켤레용) 신발에 꽂고 콘센트에 꽂으면 끝. 1분 안에 안쪽 150℃까지 올라 265g·20w로 밤새 말려요. 220v/20w · 265g · 타공 1,532개 · kc 전기안전 인증 겨울·살림 겨울에 젖은 신발, 밤새 말려도 축축할 때">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-07.webp" alt="소싱 제로 신발 건조기 DSHJ-S-1904" width="480" height="600" loading="lazy">
+          <span class="num">#07</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">겨울·살림</span></div>
+          <h2 class="name">소싱 제로 신발 건조기 DSHJ-S-1904</h2>
+          <p class="opt">애쉬 · 막대형 건조봉 2개(한 켤레용)</p>
+          <p class="price">20,900원 <span class="was">35,900원</span></p>
+          <p class="pdate">2026-12-18 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">신발에 꽂고 콘센트에 꽂으면 끝. 1분 안에 안쪽 150℃까지 올라 265g·20W로 밤새 말려요.</p>
+      <p class="spec">220V/20W · 265g · 타공 1,532개 · KC 전기안전 인증</p>
+      <div class="caution"><span class="caution-k">주의</span><span>전원 스위치가 없어 콘센트를 뽑아야 꺼져요. 가죽 신발·부츠는 열에 약하니 짧게, 뜨거우니 화상에 주의하고 코드부터 뽑아 식힌 뒤 꺼내세요.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/jAfkZ9NtwO" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://youtube.com/shorts/m51ZBOj8id8" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      
+    </article>
+    <article class="card" id="item-6" data-cats="parent winter" data-key="06 #06 무선 휴대용 극세사 전기담요 usb 망토형 80×150cm usb로 전원을 넣는 9구역 발열 무릎담요. 80×150cm라 어깨까지 둘러싸고, 3단 온도 조절에 워셔블이에요. 80×150cm · 9구역 발열 · 3단 온도 · 극세사·플란넬 · 워셔블 효도 겨울·살림 부모님 무릎, 난방 올려도 시릴 때">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-06.webp" alt="무선 휴대용 극세사 전기담요 USB 망토형" width="480" height="600" loading="lazy">
+          <span class="num">#06</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">효도</span><span class="tag">겨울·살림</span></div>
+          <h2 class="name">무선 휴대용 극세사 전기담요 USB 망토형</h2>
+          <p class="opt">80×150cm</p>
+          <p class="price">16,900원 <span class="was">29,900원</span></p>
+          <p class="pdate">2026-12-17 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">USB로 전원을 넣는 9구역 발열 무릎담요. 80×150cm라 어깨까지 둘러싸고, 3단 온도 조절에 워셔블이에요.</p>
+      <p class="spec">80×150cm · 9구역 발열 · 3단 온도 · 극세사·플란넬 · 워셔블</p>
+      <div class="caution"><span class="caution-k">주의</span><span>USB 전원이라 보조배터리나 어댑터가 따로 필요해요. 220V처럼 뜨겁지 않으니 저온화상에 주의하고, 잠들 때는 전원을 빼 두세요.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/jyyUyTGHro" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://youtube.com/shorts/SISj8wqQPZE" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      
+    </article>
+    <article class="card" id="item-5" data-cats="parent winter" data-key="05 #05 코멧 홈 규조토 욕실 매트 그레이 딛는 순간 물기를 빨아들이는 규조토 매트. 빨래 없이 물로 헹궈 세워 말리면 끝이에요. (60×39 옵션은 가격이 다를 수 있어요) 규조토 · 두께 0.9cm · 표면 샌딩 · 사포 #400 포함 · 별점 4.7·리뷰 4.6만 효도 겨울·살림 부모님 욕실, 젖은 발매트 그대로 두면 안 됩니다">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-05.webp" alt="코멧 홈 규조토 욕실 매트" width="480" height="600" loading="lazy">
+          <span class="num">#05</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">효도</span><span class="tag">겨울·살림</span></div>
+          <h2 class="name">코멧 홈 규조토 욕실 매트</h2>
+          <p class="opt">그레이</p>
+          <p class="price">8,990원 </p>
+          <p class="pdate">2026-12-17 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">딛는 순간 물기를 빨아들이는 규조토 매트. 빨래 없이 물로 헹궈 세워 말리면 끝이에요. (60×39 옵션은 가격이 다를 수 있어요)</p>
+      <p class="spec">규조토 · 두께 0.9cm · 표면 샌딩 · 사포 #400 포함 · 별점 4.7·리뷰 4.6만</p>
+      <div class="caution"><span class="caution-k">주의</span><span>딱딱해서 떨어뜨리면 깨질 수 있어요. 세제는 기공을 막으니 물로만 헹궈 주세요.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/jx8GNNjrwG" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://youtube.com/shorts/N7he0wrTkF8" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      
+    </article>
+    <article class="card" id="item-4" data-cats="baby winter" data-key="04 #04 에어보스 올인원 방한 유모차커버 그레이 담요 대신 유모차에 씌우는 방한커버. 3면 투명창으로 아기가 보이고 앞면 지퍼로 열고 닫아요. 3면 투명창 · 앞면 지퍼 · 약 320g · 32×35×76cm · 에어보스·엠버 전 모델 호환 육아 겨울·살림 겨울 유모차, 담요 대신 이걸 씌웠어요">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-04.webp" alt="에어보스 올인원 방한 유모차커버" width="480" height="600" loading="lazy">
+          <span class="num">#04</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">육아</span><span class="tag">겨울·살림</span></div>
+          <h2 class="name">에어보스 올인원 방한 유모차커버</h2>
+          <p class="opt">그레이</p>
+          <p class="price">23,150원 <span class="was">35,000원</span></p>
+          <p class="pdate">2026-12-16 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">담요 대신 유모차에 씌우는 방한커버. 3면 투명창으로 아기가 보이고 앞면 지퍼로 열고 닫아요.</p>
+      <p class="spec">3면 투명창 · 앞면 지퍼 · 약 320g · 32×35×76cm · 에어보스·엠버 전 모델 호환</p>
+      <div class="caution"><span class="caution-k">주의</span><span>솜 없는 바람막이형이라 한파에는 담요나 아기 옷을 한 장 더 챙겨 주세요. 구입 전 유모차 모델 호환을 확인하세요.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/jwzmkwUcCa" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://youtube.com/shorts/eUnUOGeqF5E" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      
+    </article>
+    <article class="card" id="item-3" data-cats="baby" data-key="03 #03 카스 유아용 디지털 탕온계 아기곰 t4 초코브라운 물에 띄우면 숫자로 바로 보여요. 0~50℃, 1도 단위 표시에 39℃를 넘으면 빨간 경고등이 켜져요. 0~50℃ · ±1℃ · 1도 단위 · 39℃ 경고등 · cr2032 1개 · kc 인증 육아 아기 목욕물, 팔꿈치로 재지 마세요">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-03.webp" alt="카스 유아용 디지털 탕온계 아기곰 T4" width="480" height="600" loading="lazy">
+          <span class="num">#03</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">육아</span></div>
+          <h2 class="name">카스 유아용 디지털 탕온계 아기곰 T4</h2>
+          <p class="opt">초코브라운</p>
+          <p class="price">9,600원 </p>
+          <p class="pdate">2026-12-15 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">물에 띄우면 숫자로 바로 보여요. 0~50℃, 1도 단위 표시에 39℃를 넘으면 빨간 경고등이 켜져요.</p>
+      <p class="spec">0~50℃ · ±1℃ · 1도 단위 · 39℃ 경고등 · CR2032 1개 · KC 인증</p>
+      <div class="caution"><span class="caution-k">주의</span><span>코인 건전지(CR2032) 제품이라 뚜껑 잠금을 확인하고, 아기 입에 닿지 않게 보관하세요.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/juE6yX3Jxk" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://www.youtube.com/shorts/Z7R_JUybakU" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      
+    </article>
+    <article class="card" id="item-2" data-cats="baby" data-key="02 #02 락피도 비타민d 드롭스 400iu 10ml 신생아·영아 액상 드롭 거꾸로 세워 한 방울 떨어뜨리는 액상 드롭. 하루 한 방울이면 한 병으로 약 9개월이에요. 10ml · 1회 1방울(400iu) · 약 9개월분 · 색소·향료 무첨가 · 사용 전 흔들지 않기 육아 신생아 비타민d, 언제 어떻게 먹일까?">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-02.webp" alt="락피도 비타민D 드롭스 400IU 10ml" width="480" height="600" loading="lazy">
+          <span class="num">#02</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">육아</span></div>
+          <h2 class="name">락피도 비타민D 드롭스 400IU 10ml</h2>
+          <p class="opt">신생아·영아 액상 드롭</p>
+          <p class="price">9,270원 </p>
+          <p class="pdate">2026-12-14 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">거꾸로 세워 한 방울 떨어뜨리는 액상 드롭. 하루 한 방울이면 한 병으로 약 9개월이에요.</p>
+      <p class="spec">10ml · 1회 1방울(400IU) · 약 9개월분 · 색소·향료 무첨가 · 사용 전 흔들지 않기</p>
+      <div class="caution"><span class="caution-k">주의</span><span>수유 중이라면 소아청소년과 의사와 상담 후 급여량을 결정하세요. 질병의 예방·치료를 위한 의약품이 아닙니다.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/js35gMKFEa" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 ‘신생아 비타민D 드롭’ 검색 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://youtube.com/shorts/rvZDjdpv99U" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      <p class="linknote">건강기능식품은 개별 상품 직링크가 제한되어, 이 버튼은 쿠팡 검색 결과로 연결돼요.</p>
+    </article>
+    <article class="card" id="item-1" data-cats="parent" data-key="01 #01 다우니 퍼퓸 쥬얼 에메랄드 브리즈 향기부스터 리필 950g 세탁 시작할 때 세제와 함께 한 스푼. 섬유 속까지 향이 스며들어 수건·이불·외출복 잔향이 오래가요. 950g 리필 · 세제와 함께 한 스푼 · 수건·이불·외출복 겸용 효도 부모님 옷·수건에서 나는 냄새, 빨래할 때 ‘이것’ 한 스푼만">
+      <div class="card-top">
+        <div class="thumb">
+          <img src="thumb-01.webp" alt="다우니 퍼퓸 쥬얼 에메랄드 브리즈 향기부스터" width="480" height="600" loading="lazy">
+          <span class="num">#01</span>
+        </div>
+        <div class="head">
+          <div class="tags"><span class="tag">효도</span></div>
+          <h2 class="name">다우니 퍼퓸 쥬얼 에메랄드 브리즈 향기부스터</h2>
+          <p class="opt">리필 950g</p>
+          <p class="price">25,600원 </p>
+          <p class="pdate">2026-12-14 기준 가격 · 변동될 수 있어요</p>
+        </div>
+      </div>
+      <p class="core">세탁 시작할 때 세제와 함께 한 스푼. 섬유 속까지 향이 스며들어 수건·이불·외출복 잔향이 오래가요.</p>
+      <p class="spec">950g 리필 · 세제와 함께 한 스푼 · 수건·이불·외출복 겸용</p>
+      <div class="caution"><span class="caution-k">주의</span><span>세탁 후에는 완전히 건조하고, 과량 사용은 피하세요.</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://link.coupang.com/a/jsJjP8PLEq" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://www.youtube.com/shorts/cUECkWNK9qw" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
+      </div>
+      
+    </article>
+  </main>
+
+  <div class="empty" id="empty"><b>검색 결과가 없어요</b>다른 단어로 찾아보거나 ‘전체’를 눌러 주세요.</div>
+
+  <footer>
+    <p class="disclosure bottom" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격과 재고는 변동될 수 있습니다.</p>
+    <div class="foot">
+      <span>가격·스펙은 각 영상 공개 시점 기준이며 실제 판매가·옵션·재고와 다를 수 있어요.</span>
+      <a href="https://www.youtube.com/@ggultem_bodari" target="_blank" rel="noopener noreferrer">유튜브 @ggultem_bodari ↗</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var clearBtn = document.getElementById('clear');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var active = 'all';
+  var TOTAL = cards.length;
+  var norm = function (s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
+
+  function apply() {
+    var words = norm(q.value).split(' ').filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (c) {
+      var cats = (c.getAttribute('data-cats') || '').split(' ');
+      var key = c.getAttribute('data-key') || '';
+      var okCat = active === 'all' || cats.indexOf(active) !== -1;
+      var okWord = words.every(function (w) { return key.indexOf(w) !== -1; });
+      var ok = okCat && okWord;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = (active === 'all' && words.length === 0) ? '전체 ' + TOTAL + '개' : shown + '개 표시 중 (전체 ' + TOTAL + '개)';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      ch.classList.add('active'); ch.setAttribute('aria-pressed', 'true');
+      active = ch.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function () { q.value = ''; q.focus(); apply(); });
+})();
+</script>
+</body>
+</html>
